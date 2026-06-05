@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Syed Faran Ali - Linux System Administrator | AWS Cloud | BSRAI Student Portfolio">
+    <meta name="author" content="Syed Faran Ali">
+    <title>Syed Faran Ali | Linux System Administrator Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00d9ff;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00b8d4;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+            padding: 15px 0;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            color: #00d9ff;
+        }
+        .resume-btn-nav {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            padding: 8px 20px;
+            border-radius: 25px;
+            color: #0a0a0a !important;
+            font-weight: 600;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #ffffff, #00d9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,217,255,0.1) 0%, transparent 70%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: translate(-25%, -25%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-25%, -25%) scale(1.1); opacity: 0.8; }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            background: rgba(0, 217, 255, 0.2);
+            border: 1px solid rgba(0, 217, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-typed {
+            font-size: 1.5rem;
+            color: #888;
+            margin-bottom: 25px;
+        }
+        .hero-desc {
+            max-width: 600px;
+            margin-bottom: 30px;
+            color: #aaa;
+        }
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: #0a0a0a;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            border: 2px solid #00d9ff;
+            color: #00d9ff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-secondary:hover {
+            background: rgba(0, 217, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .about-card {
+            background: #111;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #222;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #00d9ff;
+        }
+
+        /* Skills Section */
+        .skills-category {
+            background: #111;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 4px solid #00d9ff;
+        }
+        .skills-category h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .skill-tag {
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .skill-tag:hover {
+            background: rgba(0, 217, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Project Phases */
+        .phases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .phase-card {
+            background: #111;
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s;
+            border: 1px solid #222;
+        }
+        .phase-card:hover {
+            transform: translateY(-5px);
+            border-color: #00d9ff;
+        }
+        .phase-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: rgba(0, 217, 255, 0.2);
+            margin-bottom: 10px;
+        }
+        .phase-status {
+            color: #00ff88;
+            font-size: 0.85rem;
+            margin-top: 15px;
+        }
+
+        /* Featured Project */
+        .featured-project {
+            background: linear-gradient(135deg, #00d9ff10, #00ff8810);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+        .project-link {
+            color: #00d9ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Certifications */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .cert-card {
+            background: #111;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #222;
+        }
+        .cert-card i {
+            font-size: 2rem;
+            color: #00d9ff;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .contact-info {
+            background: #111;
+            border-radius: 15px;
+            padding: 30px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #222;
+        }
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #00d9ff;
+            width: 40px;
+        }
+        .contact-item a {
+            color: #e0e0e0;
+            text-decoration: none;
+        }
+        .contact-item a:hover {
+            color: #00d9ff;
+        }
+        .server-stats {
+            background: #111;
+            border-radius: 15px;
+            padding: 30px;
+        }
+        .stat {
+            background: #0a0a0a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-family: monospace;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #222;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">&lt;Faran.dev/&gt;</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#project">Project</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="btn-primary resume-btn-nav" id="downloadResumeBtn" style="background: linear-gradient(135deg, #00d9ff, #00ff88); padding: 8px 20px; border: none; cursor: pointer;">
+                <i class="fas fa-download"></i> Resume
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-terminal"></i> Linux System Administrator
+                </div>
+                <h1>Syed <span class="gradient-text">Faran Ali</span></h1>
+                <div class="hero-typed">Cloud & Linux Enthusiast | BSRAI Student | Cybersecurity Learner</div>
+                <p class="hero-desc">
+                    Passionate Linux System Administrator with expertise in AWS Cloud, server deployment, 
+                    and infrastructure security. Currently pursuing BS in Robotics & AI.
+                </p>
+                <div class="btn-group">
+                    <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane"></i> Contact Me</a>
+                    <a href="#project" class="btn-secondary"><i class="fas fa-eye"></i> View Project</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3 style="margin-bottom: 20px;"><i class="fas fa-user-astronaut"></i> Who Am I?</h3>
+                        <p style="color: #aaa; line-height: 1.8;">
+                            I'm a 4th semester BS Robotics & Artificial Intelligence student at The University of Lahore, 
+                            with a CGPA of 3.71. My passion lies at the intersection of Linux systems, cloud computing, 
+                            and AI infrastructure. This portfolio is a demonstration of my Linux server administration 
+                            skills on AWS EC2.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <h3 style="margin-bottom: 20px;"><i class="fas fa-id-card"></i> Information</h3>
+                        <div class="info-row">
+                            <span class="info-label">Student ID:</span>
+                            <span>70177784</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Degree:</span>
+                            <span>BS Robotics & AI (BSRAI)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Semester:</span>
+                            <span>4th Section A</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">CGPA:</span>
+                            <span>3.71 / 4.00</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Instructor:</span>
+                            <span>Umaira Ahmad Sial</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" style="background: #0a0a0a;">
+            <div class="container">
+                <h2 class="section-title">Technical Skills</h2>
+                
+                <div class="skills-category">
+                    <h3><i class="fab fa-linux"></i> Linux & System Administration</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Ubuntu Server</span>
+                        <span class="skill-tag">SSH Configuration</span>
+                        <span class="skill-tag">User/Group Management</span>
+                        <span class="skill-tag">File Permissions (chmod/chown)</span>
+                        <span class="skill-tag">Apache Web Server</span>
+                        <span class="skill-tag">UFW Firewall</span>
+                        <span class="skill-tag">Systemd Services</span>
+                        <span class="skill-tag">Bash Scripting</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h3><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS EC2</span>
+                        <span class="skill-tag">Security Groups</span>
+                        <span class="skill-tag">VPC & Subnets</span>
+                        <span class="skill-tag">Key Pair Authentication</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h3><i class="fas fa-code"></i> Programming & Development</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">OOP</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">Streamlit</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h3><i class="fas fa-shield-alt"></i> Cybersecurity</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Network Security</span>
+                        <span class="skill-tag">Cyber Threat Vectors</span>
+                        <span class="skill-tag">TCP/IP Fundamentals</span>
+                        <span class="skill-tag">Security Tools</span>
+                        <span class="skill-tag">Software Defined Networking</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Linux Project Phases -->
+        <section id="project">
+            <div class="container">
+                <h2 class="section-title">Linux Semester Project</h2>
+                <p style="margin-bottom: 30px; color: #aaa;">Deploying and Securing a Personal Portfolio Website on AWS Cloud Using Ubuntu Linux</p>
+                
+                <div class="phases-grid">
+                    <div class="phase-card">
+                        <div class="phase-number">01</div>
+                        <h3>AWS Cloud Infrastructure</h3>
+                        <p>Launched Ubuntu EC2 instance (t3.micro) in eu-north-1 region, configured Security Groups for SSH (22) and HTTP (80).</p>
+                        <div class="phase-status"><i class="fas fa-check-circle"></i> Completed</div>
+                    </div>
+                    <div class="phase-card">
+                        <div class="phase-number">02</div>
+                        <h3>Linux Server Administration</h3>
+                        <p>Created user 'faran', group 'webdevelopers', configured permissions, and project directory structure.</p>
+                        <div class="phase-status"><i class="fas fa-check-circle"></i> Completed</div>
+                    </div>
+                    <div class="phase-card">
+                        <div class="phase-number">03</div>
+                        <h3>Apache Web Server</h3>
+                        <p>Installed Apache2, configured virtual hosts, enabled auto-start on boot.</p>
+                        <div class="phase-status"><i class="fas fa-check-circle"></i> Completed</div>
+                    </div>
+                    <div class="phase-card">
+                        <div class="phase-number">04</div>
+                        <h3>Website Development</h3>
+                        <p>Developed professional portfolio with HTML/CSS, showcasing skills and project details.</p>
+                        <div class="phase-status"><i class="fas fa-check-circle"></i> Completed</div>
+                    </div>
+                    <div class="phase-card">
+                        <div class="phase-number">05</div>
+                        <h3>Server Hardening</h3>
+                        <p>Configured UFW firewall, allowed ports 22/80, applied security updates.</p>
+                        <div class="phase-status"><i class="fas fa-check-circle"></i> Completed</div>
+                    </div>
+                    <div class="phase-card">
+                        <div class="phase-number">06</div>
+                        <h3>Testing & Validation</h3>
+                        <p>Verified SSH access, Apache status, firewall rules, and website accessibility.</p>
+                        <div class="phase-status"><i class="fas fa-check-circle"></i> Completed</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Project Section -->
+        <section style="background: #0a0a0a;">
+            <div class="container">
+                <div class="featured-project">
+                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+                        <div>
+                            <i class="fas fa-chart-line" style="font-size: 2rem; color: #00d9ff;"></i>
+                            <h3 style="margin: 15px 0 10px;">NHL Analytics Dashboard</h3>
+                            <p style="color: #aaa;">Interactive dashboard for NHL hockey analytics built with Streamlit and Python.</p>
+                            <a href="https://nhl-analytics-dashboard-enwsdpzf6qxpp29rfp5taf.streamlit.app/" target="_blank" class="project-link">
+                                View Project <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <i class="fab fa-github" style="font-size: 2rem; color: #00d9ff;"></i>
+                            <h3 style="margin: 15px 0 10px;">GitHub Portfolio</h3>
+                            <p style="color: #aaa;">Check out my code repositories and contributions.</p>
+                            <a href="https://github.com/Faran70177784" target="_blank" class="project-link">
+                                Visit GitHub <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">Certifications</h2>
+                <div class="certs-grid">
+                    <div class="cert-card">
+                        <i class="fab fa-python"></i>
+                        <h4>Programming for Everybody</h4>
+                        <p style="font-size: 0.85rem; color: #888;">Getting Started with Python</p>
+                    </div>
+                    <div class="cert-card">
+                        <i class="fas fa-code"></i>
+                        <h4>Programming Fundamentals</h4>
+                        <p style="font-size: 0.85rem; color: #888;">C Language</p>
+                    </div>
+                    <div class="cert-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Introduction to Cyber Attacks</h4>
+                        <p style="font-size: 0.85rem; color: #888;">Cybersecurity Fundamentals</p>
+                    </div>
+                    <div class="cert-card">
+                        <i class="fas fa-network-wired"></i>
+                        <h4>Introduction to Networking</h4>
+                        <p style="font-size: 0.85rem; color: #888;">Cloud Computing & TCP/IP</p>
+                    </div>
+                    <div class="cert-card">
+                        <i class="fas fa-code"></i>
+                        <h4>Programming in C++</h4>
+                        <p style="font-size: 0.85rem; color: #888;">Object Oriented Programming</p>
+                    </div>
+                    <div class="cert-card">
+                        <i class="fas fa-cloud"></i>
+                        <h4>Software Defined Networking</h4>
+                        <p style="font-size: 0.85rem; color: #888;">Advanced Networking</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Server Stats -->
+        <section id="contact" style="background: #0a0a0a;">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:alifaransyed@gmail.com">alifaransyed@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <a href="https://github.com/Faran70177784" target="_blank">github.com/Faran70177784</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <a href="https://www.linkedin.com/in/syed-faran-ali-b93bb2311" target="_blank">linkedin.com/in/syed-faran-ali</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>0323-8464055</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>House 111, Block 16, B-1 Township, Lahore</span>
+                        </div>
+                    </div>
+                    <div class="server-stats">
+                        <h3><i class="fas fa-server"></i> Server Statistics</h3>
+                        <div class="stat">
+                            <i class="fas fa-globe"></i> Public IP: <strong>13.60.215.14</strong>
+                        </div>
+                        <div class="stat">
+                            <i class="fab fa-ubuntu"></i> OS: Ubuntu Server
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-fire"></i> Web Server: Apache2
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-shield-alt"></i> Firewall: UFW (Active)
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-cloud"></i> Region: eu-north-1 (Stockholm)
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-check-circle" style="color: #00ff88;"></i> Status: Online
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Syed Faran Ali | Linux Fundamentals Semester Project | BSRAI 4th</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">
+            <i class="fas fa-terminal"></i> Deployed on AWS EC2 | Secured with UFW | Powered by Apache2
+        </p>
+    </footer>
+
+    <script>
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Download Resume Button - Opens print-friendly version
+    document.getElementById('downloadResumeBtn').addEventListener('click', function() {
+        // Create a new window with resume content
+        const resumeWindow = window.open('', '_blank');
+        resumeWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Syed Faran Ali - Resume</title>
+                <style>
+                    body {
+                        font-family: 'Segoe UI', Arial, sans-serif;
+                        max-width: 800px;
+                        margin: 40px auto;
+                        padding: 20px;
+                        line-height: 1.6;
+                    }
+                    h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+                    h2 { color: #2980b9; margin-top: 25px; }
+                    .header { text-align: center; margin-bottom: 30px; }
+                    .contact { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 15px 0; }
+                    .section { margin: 20px 0; }
+                    .skill-tag { display: inline-block; background: #ecf0f1; padding: 3px 10px; margin: 3px; border-radius: 5px; font-size: 12px; }
+                    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+                    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                    th { background: #3498db; color: white; }
+                    @media print {
+                        body { margin: 0; padding: 10px; }
+                        .no-print { display: none; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="no-print" style="text-align: center; margin-bottom: 20px;">
+                    <button onclick="window.print()" style="background: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">📄 Save as PDF (Ctrl+P)</button>
+                    <button onclick="window.close()" style="background: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">Close</button>
+                    <p style="margin-top: 10px;"><em>Click the button above, then select "Save as PDF" as printer destination.</em></p>
+                </div>
+                
+                <div class="header">
+                    <h1>SYED FARAN ALI</h1>
+                    <p><strong>Linux System Administrator | Cloud Enthusiast | BSRAI Student</strong></p>
+                    <div class="contact">
+                        <span>📧 alifaransyed@gmail.com</span>
+                        <span>📞 0323-8464055</span>
+                        <span>📍 Lahore, Pakistan</span>
+                    </div>
+                    <div class="contact">
+                        <span>🐙 github.com/Faran70177784</span>
+                        <span>🔗 linkedin.com/in/syed-faran-ali</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Education</h2>
+                    <table>
+                        <tr><th>Degree</th><th>Institution</th><th>Year</th><th>Grade</th></tr>
+                        <tr><td>BS Robotics & AI</td><td>University of Lahore</td><td>2024-2028</td><td>CGPA 3.71/4.00</td></tr>
+                        <tr><td>ICS (General Science)</td><td>Punjab College, Lahore</td><td>2022-2024</td><td>Grade A</td></tr>
+                        <tr><td>Matric (Science)</td><td>City Distt. Govt. Boys High School</td><td>2020-2022</td><td>Grade A+</td></tr>
+                    </table>
+                    <p><strong>Student ID:</strong> 70177784 | <strong>Semester:</strong> 4th Section A | <strong>CGPA:</strong> 3.71</p>
+                </div>
+
+                <div class="section">
+                    <h2>Certifications</h2>
+                    <ul>
+                        <li>Programming for Everybody (Getting Started with Python)</li>
+                        <li>Programming Fundamentals (C Language)</li>
+                        <li>Code Yourself! An Introduction to Programming</li>
+                        <li>Introduction to Cyber Attacks</li>
+                        <li>Cybersecurity Threat Vectors and Mitigations</li>
+                        <li>Introduction to Cybersecurity Tools and Cyber Attacks</li>
+                        <li>Introduction to Networking and Cloud Computing</li>
+                        <li>Introduction to TCP/IP</li>
+                        <li>Programming in C++</li>
+                        <li>Software Defined Networking</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>Technical Skills</h2>
+                    <p><strong>Linux & System Admin:</strong> Ubuntu Server, SSH, Apache, UFW, Bash, Systemd</p>
+                    <p><strong>Cloud & DevOps:</strong> AWS EC2, Security Groups, VPC, Git, GitHub</p>
+                    <p><strong>Programming:</strong> C, C++, Python, OOP, HTML/CSS, Streamlit</p>
+                    <p><strong>Cybersecurity:</strong> Network Security, TCP/IP, Threat Vectors</p>
+                </div>
+
+                <div class="section">
+                    <h2>Projects</h2>
+                    <p><strong>Linux Server Portfolio:</strong> Deployed on AWS EC2 with Apache2 and UFW firewall - http://13.60.215.14</p>
+                    <p><strong>NHL Analytics Dashboard:</strong> Interactive dashboard with Streamlit and Python - https://nhl-analytics-dashboard.streamlit.app/</p>
+                </div>
+
+                <div class="section">
+                    <h2>Languages</h2>
+                    <p>Urdu (Native) | English (Professional) | Punjabi (Conversational)</p>
+                </div>
+
+                <div class="section">
+                    <h2>Linux Project Details</h2>
+                    <p><strong>Course:</strong> Linux Fundamentals | <strong>Instructor:</strong> Umaira Ahmad Sial</p>
+                    <p><strong>Server Public IP:</strong> 13.60.215.14 | <strong>Status:</strong> Active</p>
+                </div>
+
+                <hr>
+                <p style="text-align: center; font-size: 12px; color: #666;">*Linux Fundamentals Semester Project - BSRAI 4th | June 2026*</p>
+            </body>
+            </html>
+        `);
+        resumeWindow.document.close();
+    });
+</script>
